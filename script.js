@@ -274,7 +274,6 @@ if (profileImg) {
 }
 
 /* ---------- 10. Contact form (FormSubmit.co + mailto fallback) ---------- */
-// FormSubmit AJAX endpoint (activate once via email link to receive messages)
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/salinojack@gmail.com';
 const CONTACT_EMAIL = 'salinojack@gmail.com';
 
@@ -282,8 +281,15 @@ const form      = document.getElementById('contactForm');
 const formNote  = document.getElementById('formNote');
 const submitBtn = document.getElementById('submitBtn');
 const btnLabel  = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+const formUrl   = document.getElementById('formUrl');
+
+// Automatically set current domain URL for FormSubmit
+if (formUrl && window.location.protocol.startsWith('http')) {
+  formUrl.value = window.location.href;
+}
 
 function setFormStatus(message, type = '') {
+  if (!formNote) return;
   formNote.textContent = message;
   formNote.classList.remove('ok', 'error');
   if (type) formNote.classList.add(type);
@@ -297,7 +303,7 @@ function setLoading(isLoading) {
 }
 
 function openMailtoFallback(name, email, message) {
-  const subject = `Portfolio Contact — ${name}`;
+  const subject = `Portfolio Inquiry — ${name}`;
   const body =
     `Name: ${name}\n` +
     `Email: ${email}\n\n` +
@@ -307,57 +313,84 @@ function openMailtoFallback(name, email, message) {
     `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-  const name    = document.getElementById('name').value.trim();
-  const email   = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
+    // Honeypot check (bots fill hidden fields)
+    const honey = document.getElementById('_honey');
+    if (honey && honey.value.trim() !== '') {
+      return; // Silently ignore bots
+    }
 
-  if (!name || !email || !message) {
-    setFormStatus('Please fill in all fields.', 'error');
-    return;
-  }
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    setFormStatus('Please enter a valid email address.', 'error');
-    return;
-  }
+    if (!name || !email || !message) {
+      setFormStatus('Please fill in all fields.', 'error');
+      return;
+    }
 
-  setLoading(true);
-  setFormStatus('');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      setFormStatus('Please enter a valid email address.', 'error');
+      return;
+    }
 
-  try {
-    const response = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `Portfolio Contact — ${name}`,
-        _template: 'table',
-        _captcha: 'false'
-      })
-    });
+    setLoading(true);
+    setFormStatus('Sending your message…');
 
-    const result = await response.json().catch(() => ({}));
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _replyto: email,
+          _subject: `New Client Inquiry — ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+          _url: window.location.href
+        })
+      });
 
-    if (response.ok && result.success !== 'false') {
-      setFormStatus("Message sent! I'll get back to you soon.", 'ok');
-      form.reset();
-    } else {
+      const result = await response.json().catch(() => ({}));
+
+      // FormSubmit returns success: true / "true" when delivered
+      const isSuccess =
+        response.ok &&
+        (result.success === true || result.success === 'true');
+
+      if (isSuccess) {
+        setFormStatus("Message sent! I'll get back to you soon.", 'ok');
+        form.reset();
+      } else {
+        // First-time activation or API issue
+        const msg = (result.message || '').toLowerCase();
+        if (msg.includes('activate') || msg.includes('confirm')) {
+          setFormStatus(
+            'Check your Gmail (salinojack@gmail.com) and click the FormSubmit activation link, then try again.',
+            'error'
+          );
+        } else {
+          openMailtoFallback(name, email, message);
+          setFormStatus('Opening your email app as a fallback…', 'ok');
+        }
+      }
+    } catch (err) {
       openMailtoFallback(name, email, message);
       setFormStatus('Opening your email app as a fallback…', 'ok');
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    openMailtoFallback(name, email, message);
-    setFormStatus('Opening your email app as a fallback…', 'ok');
-  } finally {
-    setLoading(false);
-  }
-});
+  });
+}
 
 /* ---------- 11. Smooth anchor scrolling fallback ---------- */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

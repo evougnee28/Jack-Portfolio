@@ -520,7 +520,15 @@
           <p>Fill out the form and I'll get back to you as soon as possible.</p>
 
           <form class="form" id="contactForm" novalidate>
-            <input type="text" name="_gotcha" id="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <!-- FormSubmit configuration -->
+            <input type="hidden" name="_subject" value="New Client Inquiry — Jack Salino Portfolio">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_replyto" value="email">
+            <input type="hidden" name="_url" id="formUrl" value="">
+            <!-- Spam honeypot -->
+            <input type="text" name="_honey" id="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
             <div class="field">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
