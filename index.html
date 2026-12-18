@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jack Evougne O. Salino — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Jack Evougne O. Salino — First-Year BSIT Student at Surigao del Norte State University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="progress" id="progress"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="logo">J<span>.</span>Salino</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Hello, I'm</p>
+          <h1>Jack Evougne<br><span class="grad">O. Salino</span></h1>
+          <p class="hero-role"><span id="typed"></span><span class="cursor">|</span></p>
+          <p class="hero-desc">
+            A first-year Bachelor of Science in Information Technology student at
+            Surigao del Norte State University — passionate about learning technology,
+            building practical skills, and growing into a successful IT professional.
+          </p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn btn-primary">
+              Get in Touch
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#about" class="btn btn-ghost">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Right: Portrait with Placeholder Cards -->
+        <div class="hero-visual">
+          <div class="portrait-stage">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-ring" aria-hidden="true"></div>
+
+            <!-- Decorative placeholder card behind image -->
+            <div class="portrait-placeholder" aria-hidden="true">
+              <div class="placeholder-header">
+                <span class="placeholder-dots"><i></i><i></i><i></i></span>
+                <span class="placeholder-label">JACK_SALINO.PNG</span>
+              </div>
+            </div>
+
+            <div class="portrait-frame">
+              <img
+                id="profileImg"
+                class="portrait-img"
+                src="profile-no-bg.png"
+                alt="Jack Evougne O. Salino"
+              >
+            </div>
+
+            <!-- Card 1: Top Right (Certification) -->
+            <div class="hero-card card-cert">
+              <div class="hc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+              </div>
+              <div class="hc-text">
+                <span class="hc-title">TESDA NC II</span>
+                <span class="hc-sub">Computer Systems Servicing</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Bottom Left (Program / Year) -->
+            <div class="hero-card card-edu">
+              <div class="hc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+              <div class="hc-text">
+                <span class="hc-title">BSIT • 1st Year</span>
+                <span class="hc-sub">SNSU — Surigao City</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Bottom Right (Status Placeholder) -->
+            <div class="hero-card card-status">
+              <span class="status-dot"></span>
+              <span class="hc-title">Open to Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Computer Systems Servicing</span><span>•</span>
+      <span>Troubleshooting</span><span>•</span>
+      <span>Hardware &amp; Software</span><span>•</span>
+      <span>TESDA NC II</span><span>•</span>
+      <span>BSIT</span><span>•</span>
+      <span>Web Development</span><span>•</span>
+      <span>Programming</span><span>•</span>
+      <span>Computer Systems Servicing</span><span>•</span>
+      <span>Troubleshooting</span><span>•</span>
+      <span>Hardware &amp; Software</span><span>•</span>
+      <span>TESDA NC II</span><span>•</span>
+      <span>BSIT</span><span>•</span>
+      <span>Web Development</span><span>•</span>
+      <span>Programming</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">01 — About</span>
+        <h2>About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Hello! I am <strong>Jack Evougne O. Salino</strong>, a first-year Bachelor of Science in
+            Information Technology (BSIT) student. I am passionate about learning technology and
+            developing my knowledge and skills in the field of Information Technology.
+          </p>
+          <p>
+            I am currently studying at <strong>Surigao del Norte State University (SNSU)</strong>,
+            Surigao City Campus. My interests include playing online games — especially
+            <strong>Mobile Legends</strong> — and <strong>running</strong>. I enjoy activities that
+            challenge me and help me improve myself.
+          </p>
+          <p>
+            My goal is to become successful as an IT student and build a career in the technology
+            industry.
+          </p>
+        </div>
+
+        <div class="about-facts reveal">
+          <div class="fact">
+            <div class="fact-label">Full Name</div>
+            <div class="fact-value">Jack Evougne O. Salino</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Nickname</div>
+            <div class="fact-value">Jack</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Program</div>
+            <div class="fact-value">BS Information Technology</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Year Level</div>
+            <div class="fact-value">First Year</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Career Goal</div>
+            <div class="fact-value">Successful IT Professional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & CERTIFICATIONS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">02 — Skills</span>
+        <h2>Skills &amp; Certifications</h2>
+        <p>Technical abilities developed through hands-on training and certification in computer systems servicing.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card reveal">
+          <span class="card-num">01</span>
+          <h3>Computer Systems Servicing</h3>
+          <p>Assembling, configuring, and maintaining computer systems following industry standards.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">02</span>
+          <h3>Basic Computer Troubleshooting</h3>
+          <p>Diagnosing and resolving common hardware and software issues efficiently.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">03</span>
+          <h3>Hardware &amp; Software Knowledge</h3>
+          <p>Understanding computer components, operating systems, and application installation.</p>
+        </div>
+        <div class="card reveal">
+          <span class="card-num">04</span>
+          <h3>Technical Skills in CSS</h3>
+          <p>Practical, certification-backed competencies in Computer Systems Servicing.</p>
+        </div>
+      </div>
+
+      <div class="section-head reveal certs-head">
+        <span class="section-tag">Certifications</span>
+      </div>
+
+      <div class="certs-grid">
+        <!-- TESDA NC II Card (clean UI, no image shown until clicked) -->
+        <button type="button" class="cert cert-clickable reveal" id="openNc2Modal" aria-label="Show TESDA National Certificate II image">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <div class="cert-body">
+            <h4>TESDA National Certificate II</h4>
+            <span>Computer Systems Servicing</span>
+          </div>
+        </button>
+
+        <div class="cert reveal">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/>
+            </svg>
+          </div>
+          <div class="cert-body">
+            <h4>Certificate of Competency</h4>
+            <span>COC 1 &amp; COC 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">03 — Education</span>
+        <h2>Educational Background</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="tl-time">Current</div>
+          <h3>Surigao del Norte State University</h3>
+          <div class="tl-sub">Surigao City Campus</div>
+          <p>Bachelor of Science in Information Technology (BSIT) — First Year. Building a strong foundation in programming, networking, and computer systems.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-time">Previous</div>
+          <h3>Taft National High School</h3>
+          <div class="tl-sub">Secondary Education</div>
+          <p>Completed junior and senior high school, where early interest in computers and technology began to take shape.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">04 — Achievements</span>
+        <h2>Key Achievements</h2>
+      </div>
+
+      <div class="ach-grid">
+        <div class="ach reveal">
+          <span class="ach-badge">Certified</span>
+          <h3>TESDA NC II</h3>
+          <p>Earned the TESDA National Certificate II in Computer Systems Servicing.</p>
+        </div>
+
+        <div class="ach reveal">
+          <span class="ach-badge">Completed</span>
+          <h3>Competencies 1 &amp; 4</h3>
+          <p>Completed Competencies 1 and 4 in Computer Systems Servicing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">05 — Projects</span>
+        <h2>Projects</h2>
+        <p>A growing collection of work as I continue developing my skills in web and software development.</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project reveal">
+          <div class="project-top">
+            <span class="project-tag">Web Design</span>
+            <div class="project-arrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <h3>Personal Website Portfolio</h3>
+          <p>A responsive personal portfolio built with HTML, CSS, and JavaScript — designed to showcase my skills, education, and achievements.</p>
+        </div>
+
+        <div class="project reveal">
+          <div class="project-top">
+            <span class="project-tag">In Progress</span>
+            <div class="project-arrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <h3>Future Programming &amp; Web Projects</h3>
+          <p>Upcoming programming and web development projects focused on applying what I learn in class to real, useful applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES & INTERESTS -->
+  <section id="hobbies">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">06 — Interests</span>
+        <h2>Hobbies &amp; Interests</h2>
+        <p>The activities that keep me sharp, active, and always learning — balancing gaming, fitness, and hands-on tech exploration.</p>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="interest-filters reveal" role="tablist" aria-label="Filter interests">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="gaming">Gaming</button>
+        <button type="button" class="filter-btn" data-filter="fitness">Fitness</button>
+        <button type="button" class="filter-btn" data-filter="tech">Technology</button>
+        <button type="button" class="filter-btn" data-filter="growth">Learning</button>
+      </div>
+
+      <div class="interests-grid">
+        <!-- Interest 1: Mobile Legends -->
+        <article class="interest-card reveal" data-category="gaming">
+          <div class="interest-top">
+            <div class="interest-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <line x1="6" y1="12" x2="10" y2="12"/>
+                <line x1="8" y1="10" x2="8" y2="14"/>
+                <circle cx="15" cy="11" r="1"/>
+                <circle cx="18" cy="13" r="1"/>
+              </svg>
+            </div>
+            <span class="interest-index">01 / GAMING</span>
+          </div>
+          <h3>Playing Mobile Legends</h3>
+          <p>Competitive 5v5 matches with friends — sharpening quick decision-making, map awareness, and teamwork under pressure.</p>
+          <div class="interest-tags">
+            <span>5v5 MOBA</span>
+            <span>Teamwork</span>
+            <span>Strategy</span>
+          </div>
+        </article>
+
+        <!-- Interest 2: Running -->
+        <article class="interest-card reveal" data-category="fitness">
+          <div class="interest-top">
+            <div class="interest-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <span class="interest-index">02 / FITNESS</span>
+          </div>
+          <h3>Running</h3>
+          <p>Building endurance and discipline through regular runs around the city — a great way to clear my mind and stay energized.</p>
+          <div class="interest-tags">
+            <span>Endurance</span>
+            <span>Discipline</span>
+            <span>Daily Cardio</span>
+          </div>
+        </article>
+
+        <!-- Interest 3: Exploring Technology -->
+        <article class="interest-card reveal" data-category="tech">
+          <div class="interest-top">
+            <div class="interest-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <span class="interest-index">03 / TECHNOLOGY</span>
+          </div>
+          <h3>Exploring Technology</h3>
+          <p>Following new hardware, software, and web trends to stay curious and connect classroom lessons to real-world tech.</p>
+          <div class="interest-tags">
+            <span>Hardware</span>
+            <span>Software</span>
+            <span>Web Trends</span>
+          </div>
+        </article>
+
+        <!-- Interest 4: Learning New Computer Skills -->
+        <article class="interest-card reveal" data-category="growth">
+          <div class="interest-top">
+            <div class="interest-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <span class="interest-index">04 / LEARNING</span>
+          </div>
+          <h3>Learning New Computer Skills</h3>
+          <p>Continuously practicing troubleshooting, system servicing, and programming fundamentals to prepare for an IT career.</p>
+          <div class="interest-tags">
+            <span>Troubleshooting</span>
+            <span>Programming</span>
+            <span>Systems</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER GOALS -->
+  <section id="goals">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">07 — Career Goals</span>
+        <h2>Where I'm Headed</h2>
+      </div>
+
+      <div class="goals-box reveal">
+        <blockquote>
+          My goal is to become a successful IT professional. I want to improve my programming
+          skills, gain more knowledge about computers and technology, and develop useful projects
+          that can help me grow in my future career.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">08 — Contact</span>
+        <h2>Let's Connect</h2>
+        <p>Have a question, an opportunity, or just want to say hello? Feel free to reach out.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3>Contact Information</h3>
+          <p>I'm always open to connecting with fellow students, mentors, and professionals.</p>
+
+          <a href="mailto:salinojack@gmail.com" class="contact-link">
+            <div class="ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <span class="cl-label">Email</span>
+              <span class="cl-value">salinojack@gmail.com</span>
+            </div>
+          </a>
+
+          <div class="contact-link static">
+            <div class="ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="cl-label">Location</span>
+              <span class="cl-value">Surigao City, Philippines</span>
+            </div>
+          </div>
+
+          <div class="contact-link static">
+            <div class="ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="cl-label">School</span>
+              <span class="cl-value">SNSU — Surigao City Campus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>Send a Message</h3>
+          <p>Fill out the form and I'll get back to you as soon as possible.</p>
+
+          <form class="form" id="contactForm" novalidate>
+            <input type="text" name="_gotcha" id="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+            </div>
+            <div class="field">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="btn-label">Send Message</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <span class="fname">Jack Evougne O. Salino</span>. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="cert-modal" id="nc2Modal" aria-hidden="true" role="dialog" aria-label="TESDA National Certificate II Preview">
+    <div class="cert-modal-backdrop" id="nc2ModalBackdrop"></div>
+    <div class="cert-modal-content">
+      <button type="button" class="cert-modal-close" id="closeNc2Modal" aria-label="Close certificate preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img
+        src="nc2 image.jpg"
+        alt="TESDA National Certificate II — Computer Systems Servicing"
+        class="cert-modal-img"
+      >
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
