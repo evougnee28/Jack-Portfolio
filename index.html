@@ -5,12 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jack Evougne O. Salino — Portfolio</title>
   <meta name="description" content="Personal portfolio of Jack Evougne O. Salino — First-Year BSIT Student at Surigao del Norte State University.">
+
+  <!-- Tab icon (JEOS logo) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <meta name="theme-color" content="#050505">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-loading">
+  <!-- JEOS Loading Screen -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-bg" aria-hidden="true"></div>
+    <div class="loader-grid" aria-hidden="true"></div>
+
+    <div class="loader-inner">
+      <div class="loader-emblem" aria-hidden="true">
+        <span class="loader-ring"></span>
+        <span class="loader-ring loader-ring-2"></span>
+        <span class="loader-mark">
+          <span>J</span><span>E</span><span>O</span><span>S</span>
+        </span>
+      </div>
+
+      <p class="loader-label">Loading Portfolio</p>
+      <div class="loader-bar" aria-hidden="true">
+        <span id="loaderFill"></span>
+      </div>
+    </div>
+  </div>
 
   <!-- Scroll Progress -->
   <div class="progress" id="progress"></div>
@@ -169,7 +195,7 @@
           </div>
           <div class="fact">
             <div class="fact-label">Nickname</div>
-            <div class="fact-value">Jack</div>
+            <div class="fact-value">Enju</div>
           </div>
           <div class="fact">
             <div class="fact-label">Program</div>

@@ -1,4 +1,65 @@
 /* ============================================================
+   JEOS Loading Screen
+   ============================================================ */
+(() => {
+  const loader = document.getElementById('loader');
+  const fill = document.getElementById('loaderFill');
+
+  if (!loader || !fill) {
+    document.body.classList.remove('is-loading');
+    return;
+  }
+
+  let progress = 0;
+  let finished = false;
+  const start = performance.now();
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const minDuration = prefersReduced ? 500 : 1500;
+
+  const setProgress = (value) => {
+    progress = Math.max(progress, Math.min(100, value));
+    fill.style.width = progress + '%';
+  };
+
+  const timer = setInterval(() => {
+    if (finished) return;
+    setProgress(Math.min(progress + Math.random() * 10 + 3, 88));
+  }, 170);
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+
+    clearInterval(timer);
+    setProgress(100);
+
+    window.setTimeout(() => {
+      loader.classList.add('loaded');
+      document.body.classList.remove('is-loading');
+
+      window.setTimeout(() => {
+        loader.remove();
+      }, 900);
+    }, 220);
+  };
+
+  const finishAfterMin = () => {
+    const wait = Math.max(0, minDuration - (performance.now() - start));
+    window.setTimeout(finish, wait);
+  };
+
+  if (document.readyState === 'complete') {
+    finishAfterMin();
+  } else {
+    window.addEventListener('load', finishAfterMin, { once: true });
+  }
+
+  // Safety fallback if load never fires
+  window.setTimeout(finish, 7000);
+})();
+
+/* ============================================================
    PORTFOLIO — JACK EVOUGNE O. SALINO
    ============================================================ */
 
