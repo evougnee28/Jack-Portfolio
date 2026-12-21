@@ -546,14 +546,10 @@
           <p>Fill out the form and I'll get back to you as soon as possible.</p>
 
           <form class="form" id="contactForm" novalidate>
-            <!-- FormSubmit configuration -->
-            <input type="hidden" name="_subject" value="New Client Inquiry — Jack Salino Portfolio">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_replyto" value="email">
-            <input type="hidden" name="_url" id="formUrl" value="">
-            <!-- Spam honeypot -->
-            <input type="text" name="_honey" id="_honey" style="display:none" tabindex="-1" autocomplete="off">
+            <!-- Web3Forms configuration -->
+            <input type="hidden" name="access_key" value="99ec2328-2761-47cc-9f3c-732fcae7767a">
+            <!-- Spam honeypot (bots check this, humans leave it unchecked) -->
+            <input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="field">
               <label for="name">Your Name</label>

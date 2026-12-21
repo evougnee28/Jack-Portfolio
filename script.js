@@ -334,20 +334,15 @@ if (profileImg) {
   }
 }
 
-/* ---------- 10. Contact form (FormSubmit.co + mailto fallback) ---------- */
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/salinojack@gmail.com';
+/* ---------- 10. Contact form (Web3Forms + mailto fallback) ---------- */
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const ACCESS_KEY    = '99ec2328-2761-47cc-9f3c-732fcae7767a';
 const CONTACT_EMAIL = 'salinojack@gmail.com';
 
 const form      = document.getElementById('contactForm');
 const formNote  = document.getElementById('formNote');
 const submitBtn = document.getElementById('submitBtn');
 const btnLabel  = submitBtn ? submitBtn.querySelector('.btn-label') : null;
-const formUrl   = document.getElementById('formUrl');
-
-// Automatically set current domain URL for FormSubmit
-if (formUrl && window.location.protocol.startsWith('http')) {
-  formUrl.value = window.location.href;
-}
 
 function setFormStatus(message, type = '') {
   if (!formNote) return;
@@ -378,9 +373,9 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Honeypot check (bots fill hidden fields)
-    const honey = document.getElementById('_honey');
-    if (honey && honey.value.trim() !== '') {
+    // Web3Forms honeypot check
+    const botcheck = document.getElementById('botcheck');
+    if (botcheck && botcheck.checked) {
       return; // Silently ignore bots
     }
 
@@ -410,20 +405,19 @@ if (form) {
           'Accept': 'application/json'
         },
         body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `New Client Inquiry — ${name}`,
+          from_name: `Portfolio Contact — ${name}`,
+          replyto: email,
           name: name,
           email: email,
           message: message,
-          _replyto: email,
-          _subject: `New Client Inquiry — ${name}`,
-          _template: 'table',
-          _captcha: 'false',
-          _url: window.location.href
+          botcheck: false
         })
       });
 
       const result = await response.json().catch(() => ({}));
 
-      // FormSubmit returns success: true / "true" when delivered
       const isSuccess =
         response.ok &&
         (result.success === true || result.success === 'true');
@@ -432,17 +426,8 @@ if (form) {
         setFormStatus("Message sent! I'll get back to you soon.", 'ok');
         form.reset();
       } else {
-        // First-time activation or API issue
-        const msg = (result.message || '').toLowerCase();
-        if (msg.includes('activate') || msg.includes('confirm')) {
-          setFormStatus(
-            'Check your Gmail (salinojack@gmail.com) and click the FormSubmit activation link, then try again.',
-            'error'
-          );
-        } else {
-          openMailtoFallback(name, email, message);
-          setFormStatus('Opening your email app as a fallback…', 'ok');
-        }
+        openMailtoFallback(name, email, message);
+        setFormStatus('Opening your email app as a fallback…', 'ok');
       }
     } catch (err) {
       openMailtoFallback(name, email, message);
